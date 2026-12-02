@@ -221,7 +221,7 @@ export function WaterMap({ water, observations, zoneSummaries, unplacedCount, pu
       <div className="water-map-legend">
         <span><i style={{ background: "#de9755" }} />待处理</span>
         <span><i style={{ background: "#3b9c91" }} />已观察</span>
-        <span><i style={{ background: "#879a96" }} />无记录 / 未观察</span>
+        <span><i style={{ background: "#879a96" }} />本时段无记录 (—) / 未观察 (?)</span>
         <span className="map-caption">分区数字为待处理记录 · 虚线为模拟路线{unplaced > 0 ? ` · ${unplaced}条无分区记录未上图` : ""}</span>
       </div>
     </div>

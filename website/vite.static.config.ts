@@ -15,6 +15,7 @@ export default defineConfig({
     outDir: `${projectPath}outputs/html2link-site`,
     emptyOutDir: true,
     sourcemap: false,
+    cssMinify: "esbuild",
     rollupOptions: {
       input: {
         index: `${projectPath}static/index.html`,

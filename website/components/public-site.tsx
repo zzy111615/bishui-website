@@ -81,6 +81,9 @@ export default function PublicSite({ staticSnapshot, demoHref }: PublicSiteProps
     window.history.pushState(null, "", `${url.pathname}${url.search}${url.hash}`);
   };
   const water = WATER_BODIES.find(item => item.id === waterId)!;
+  useEffect(() => {
+    document.title = `智护碧水 · ${water.name}公众水域观察`;
+  }, [water.name]);
   const publishedWater = snapshot?.waters.find(item => item.waterId === waterId);
   const selectedZone = water.zones.find(zone => zone.id === zoneId);
   const summary = (zoneId ? publishedWater?.zones.find(zone => zone.zoneId === zoneId)?.summary : publishedWater?.summary) ?? publishedWater?.summary;

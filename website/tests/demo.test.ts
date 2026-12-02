@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 // @ts-ignore Node's native TypeScript runner needs the source extension.
-import { WATER_BODIES, CATEGORIES, CATEGORY_LABELS, DEMO_MAX_OBSERVATIONS, createInitialState, migrateDemoState, getObservations, summarize, reviewObservation, completeTask, addSimulation, importObservations, parseStoredState, generateAdvice, trend, type Category, type DemoState } from "../lib/demo.ts";
+import { WATER_BODIES, CATEGORIES, CATEGORY_LABELS, DEMO_MAX_OBSERVATIONS, createInitialState, migrateDemoState, getObservations, summarize, reviewObservation, completeTask, addSimulation, importObservations, importUartLog, parseStoredState, generateAdvice, trend, type Category, type DemoState } from "../lib/demo.ts";
 
 test("fixed seed reproduces demo data and isolates all three waters", () => {
   const state = createInitialState();
@@ -278,4 +278,34 @@ test("leaf and reviewed unknown stay eligible for cleanup and observations overr
     assert.deepEqual(task.observationIds, eligible);
   }
   assert.ok(state.tasks.some((task) => task.observationIds.some((id) => state.observations.find((item) => item.id === id)!.category === "leaf")));
+});
+
+test("review audit logs localized Chinese labels and default notices are pre-published", () => {
+  const state = createInitialState();
+  const target = state.observations.find((item) => !item.reviewed)!;
+  const updated = reviewObservation(state, target.id, "cup");
+  assert.match(updated.audit[0].action, /^复核：[\u4e00-\u9fa5]+ → 杯子$/);
+  assert.ok(state.notices.every((notice) => Boolean(notice.published && notice.publishedAt)));
+});
+
+test("importUartLog parses K230 TRASH frames, deduplicates tracking frames and validates state", () => {
+  const state = createInitialState();
+  const rawLog = [
+    "# K230 UART3 115200 8N1",
+    "TRASH,162,118",
+    "TRASH,168,121",
+    "TRASH,173,124",
+    "STM32: TRASH,290,145,cup,0.91",
+    "TRASH,295,148,cup,0.94",
+  ].join("\n");
+  const imported = importUartLog(state, { waterId: "campus", zoneId: "campus-bay", rawLog });
+  assert.equal(imported.rawCount, 5);
+  assert.equal(imported.added, 2);
+  const addedItems = imported.state.observations.slice(-2);
+  assert.equal(addedItems[0].category, "bottle");
+  assert.equal(addedItems[0].zoneId, "campus-bay");
+  assert.equal(addedItems[1].category, "cup");
+  assert.equal(addedItems[1].confidence, 0.94);
+  assert.deepEqual(parseStoredState(JSON.stringify(imported.state)), imported.state);
+  assert.throws(() => importUartLog(state, { waterId: "campus", zoneId: "campus-bay", rawLog: "hello world" }), /K230/);
 });

@@ -64,7 +64,7 @@ export const WATER_BODIES: WaterBody[] = [
     id: "campus", name: "柳湖", organization: "北京化工大学", type: "校园", profile: "real_pending", area: null, mapStatus: "reference_confirmed",
     description: "北京化工大学柳湖实际水域档案，参考图重绘底图已由用户确认，现按三个管理分区组织记录，面积待补充；业务记录暂为模拟数据。",
     zones: [
-      { id: "campus-museum", name: "校史馆侧湖面", x: 34, y: 61, observed: true },
+      { id: "campus-museum", name: "校史馆侧湖面", x: 30, y: 69, observed: true },
       { id: "campus-bay", name: "北侧湖湾", x: 70, y: 28, observed: true },
       { id: "campus-platform", name: "投喂平台与小岛周边", x: 65, y: 59, observed: true },
     ],
@@ -169,7 +169,7 @@ export function createInitialState(): DemoState {
   });
   return {
     version: 1, observations, tasks, audit: [],
-    notices: WATER_BODIES.map((water) => ({ waterId: water.id, draft: INITIAL_NOTICES[water.id], published: null, publishedAt: null })),
+    notices: WATER_BODIES.map((water) => ({ waterId: water.id, draft: INITIAL_NOTICES[water.id], published: INITIAL_NOTICES[water.id], publishedAt: "2026-11-28T10:00:00+08:00" })),
   };
 }
 
@@ -226,7 +226,7 @@ export function reviewObservation(state: DemoState, id: string, category: Catego
   const current = state.observations.find((item) => item.id === id);
   if (!current) throw new Error("该观察记录不存在。");
   if (current.reviewed && current.category === category) return state;
-  return { ...state, observations: state.observations.map((item) => item.id === id ? { ...item, category, reviewed: true } : item), audit: audited(state, `复核：${current.category} → ${category}`, id) };
+  return { ...state, observations: state.observations.map((item) => item.id === id ? { ...item, category, reviewed: true } : item), audit: audited(state, `复核：${CATEGORY_LABELS[current.category]} → ${CATEGORY_LABELS[category]}`, id) };
 }
 
 export function completeTask(state: DemoState, id: string): DemoState {
@@ -327,6 +327,81 @@ export function importObservations(state: DemoState, input: unknown): { state: D
   if (canonicalState.observations.length + additions.length > DEMO_MAX_OBSERVATIONS) throw new Error(`导入后将超过 ${DEMO_MAX_OBSERVATIONS} 条演示记录上限，本批数据未导入。`);
   if (!additions.length) return { state: canonicalState, added: 0, duplicates };
   return { state: { ...canonicalState, observations: [...canonicalState.observations, ...additions], audit: audited(canonicalState, `导入 ${additions.length} 条模拟观察`, "import") }, added: additions.length, duplicates };
+}
+
+export function importUartLog(
+  state: DemoState,
+  options: { waterId: string; zoneId: string | null; rawLog: string; defaultCategory?: "bottle" | "cup"; dedupeFrames?: boolean },
+): { state: DemoState; added: number; rawCount: number } {
+  const water = waterById(options.waterId);
+  const zoneId = options.zoneId === null ? null : canonicalZoneId(water.id, options.zoneId);
+  if (zoneId !== null && !zoneBelongsToWater(water, zoneId)) throw new Error("分区不属于该水域。");
+  const defaultCategory = options.defaultCategory === "cup" ? "cup" : "bottle";
+  const dedupeFrames = options.dedupeFrames !== false;
+  const parsed: { x: number; y: number; category: "bottle" | "cup"; confidence?: number }[] = [];
+  for (const rawLine of options.rawLog.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith("#")) continue;
+    const match = /TRASH,\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)(?:\s*,\s*(bottle|cup))?(?:\s*,\s*(0?\.\d+|1(?:\.0+)?))?/.exec(line);
+    if (!match) continue;
+    const x = Number(match[1]);
+    const y = Number(match[2]);
+    if (!Number.isFinite(x) || !Number.isFinite(y)) continue;
+    const category = (match[3] as "bottle" | "cup" | undefined) ?? defaultCategory;
+    const confidence = match[4] ? Number(match[4]) : undefined;
+    parsed.push({ x, y, category, confidence });
+  }
+  if (!parsed.length) throw new Error("未识别到有效的 K230 串口记录（格式示例：TRASH,162,118）");
+  const merged: typeof parsed = [];
+  for (const frame of parsed) {
+    const prev = merged.at(-1);
+    if (dedupeFrames && prev && prev.category === frame.category && Math.hypot(frame.x - prev.x, frame.y - prev.y) <= 36) {
+      prev.x = frame.x;
+      prev.y = frame.y;
+      if (frame.confidence !== undefined) prev.confidence = Math.max(prev.confidence ?? 0, frame.confidence);
+      continue;
+    }
+    merged.push({ ...frame });
+  }
+  const canonicalState = migrateDemoState(state);
+  if (canonicalState.observations.length + merged.length > DEMO_MAX_OBSERVATIONS) {
+    throw new Error(`导入后将超过 ${DEMO_MAX_OBSERVATIONS} 条演示记录上限，本批数据未导入。`);
+  }
+  const existingIds = new Set(canonicalState.observations.map((item) => item.id));
+  let sequence = 1;
+  const additions: Observation[] = merged.map((item, index) => {
+    while (existingIds.has(`sim-${water.id}-k230-${sequence}`)) sequence += 1;
+    const id = `sim-${water.id}-k230-${sequence}`;
+    existingIds.add(id);
+    const observedAt = new Date(END - 120_000 + ((index + sequence) % 110) * 1000).toISOString();
+    const confidence = item.confidence !== undefined && Number.isFinite(item.confidence)
+      ? Math.min(1, Math.max(0.5, Number(item.confidence.toFixed(2))))
+      : Number((0.86 + (sequence % 10) / 100).toFixed(2));
+    sequence += 1;
+    return {
+      id,
+      waterId: water.id,
+      taskId: `patrol-${water.id}-k230`,
+      boatId: water.boat.id,
+      zoneId,
+      category: item.category,
+      confidence,
+      observedAt,
+      receivedAt: observedAt,
+      source: "simulation",
+      reviewed: false,
+      collected: false,
+    };
+  });
+  return {
+    state: {
+      ...canonicalState,
+      observations: [...canonicalState.observations, ...additions],
+      audit: audited(canonicalState, `导入 K230 串口记录 ${additions.length} 条`, water.id),
+    },
+    added: additions.length,
+    rawCount: parsed.length,
+  };
 }
 
 export function parseStoredState(raw: string): DemoState {

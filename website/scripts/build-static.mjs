@@ -7,9 +7,14 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 await build({ configFile: resolve(root, "vite.static.config.ts") });
 const output = resolve(root, "outputs/html2link-site");
 await mkdir(resolve(output, "maps"), { recursive: true });
+await mkdir(resolve(output, "boat"), { recursive: true });
 for (const name of ["liuhu-plan.svg", "liuhu-management-base.svg"]) {
   await copyFile(resolve(root, "public/maps", name), resolve(output, "maps", name));
 }
+for (const name of ["bishui-01-perspective.jpg", "bishui-01-exploded.jpg"]) {
+  await copyFile(resolve(root, "public/boat", name), resolve(output, "boat", name));
+}
+await copyFile(resolve(root, "public/favicon.svg"), resolve(output, "favicon.svg"));
 const files = await readdir(output, { recursive: true, withFileTypes: true });
 let bytes = 0;
 let count = 0;

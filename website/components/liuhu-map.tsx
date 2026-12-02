@@ -104,7 +104,7 @@ export function LiuhuMap({ water, observations, zoneSummaries, unplacedCount, se
       </div>
       <div className="liuhu-map-viewport" ref={viewport} role="region" aria-label={`${water.name}平面图，放大后可滚动查看`} tabIndex={0}>
         <div className="liuhu-map-scene" style={{ width: `${zoom * 100}%` }}>
-          <img className="liuhu-map-image" src={showZones && confirmed ? "/maps/liuhu-management-base.svg" : "/maps/liuhu-plan.svg"} width="1000" height="660" alt={`${water.organization ? `${water.organization} ` : ""}${water.name}平面图，包含校史馆、静心亭、植被小岛和沿湖投喂木平台。${confirmed ? "底图已确认，分区边界为管理示意。" : "轮廓与标注位置待核对。"}`} draggable={false} />
+          <img className="liuhu-map-image" src={showZones && confirmed ? "./maps/liuhu-management-base.svg" : "./maps/liuhu-plan.svg"} width="1000" height="660" alt={`${water.organization ? `${water.organization} ` : ""}${water.name}平面图，包含校史馆、静心亭、植被小岛和沿湖投喂木平台。${confirmed ? "底图已确认，分区边界为管理示意。" : "轮廓与标注位置待核对。"}`} draggable={false} />
           {showZones && confirmed && <svg className="liuhu-map-areas" viewBox="0 0 1000 660" aria-hidden="true">
             <defs><clipPath id={clipId}><path d={LIUHU_OUTLINE} /></clipPath></defs>
             <g clipPath={`url(#${clipId})`}>
