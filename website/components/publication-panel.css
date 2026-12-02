@@ -1,0 +1,25 @@
+.publication-panel{margin-top:24px}
+.publication-panel h2{display:flex;align-items:center;gap:9px}
+.publication-panel .panel-header{gap:16px;flex-wrap:wrap}
+.publication-panel .panel-header p{margin:7px 0 0;font-size:.9rem}
+.publication-body{padding:24px}
+.publication-status{display:flex;align-items:center;flex-wrap:wrap;gap:12px;color:#5d797b;font-size:.875rem}
+.publication-body>p{font-size:1rem;line-height:1.85;color:#526f71;margin:18px 0}
+.publication-water-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+.publication-water-list>div{display:flex;flex-direction:column;gap:8px;padding:18px;background:#f3f8f7;border:1px solid #deebe7;border-radius:9px;min-width:0}
+.publication-water-list strong{font-size:1rem;color:#245e55}
+.publication-water-list span,.publication-water-list small{font-size:.875rem;color:#607b7d}
+.publication-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.publication-body .publication-hint{color:#926128}
+.publication-body .publication-feedback{color:#226e59}
+.publication-body .publication-error{color:#a4443d}
+.publication-dialog{border:1px solid #d3e5e0;border-radius:16px;background:#fff;color:#234b49;padding:28px;width:min(560px,calc(100vw - 32px));max-height:85vh;overflow:auto;box-shadow:0 24px 70px #163e4626}
+.publication-dialog::backdrop{background:#173d4c66;backdrop-filter:blur(3px)}
+.publication-dialog-heading{display:flex;justify-content:space-between;align-items:center;gap:15px}
+.publication-dialog h2{font-size:1.25rem;margin:0}
+.publication-dialog p{font-size:1rem;line-height:1.8;margin:20px 0}
+.publication-dialog .muted{font-size:.9rem}
+.admin-public-link{font-size:.875rem;color:#287568;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.admin-account-links{display:flex;gap:14px;padding:12px 4px;flex-wrap:wrap}
+.admin-account-links a{color:#c6e5dd;font-size:.875rem;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:700px){.publication-water-list{grid-template-columns:1fr}.publication-body{padding:18px}.publication-panel .panel-header{padding:18px}.publication-actions .button{justify-content:center;flex:1 1 auto}.publication-dialog{padding:20px}.global-topbar .topbar-right .admin-public-link{display:none}}

@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="660" viewBox="0 0 1000 660" role="img" aria-labelledby="title desc">
+  <title id="title">北京化工大学柳湖平面示意图</title>
+  <desc id="desc">依据用户提供的参考图与后续标注修订，底图已由用户确认。左侧为校史馆，湖面下方植被小岛与岸边自然衔接，静心亭使用亭阁图案表示，右侧沿湖的动物投喂点使用长条木平台表示。本图无测绘比例。</desc>
+  <defs>
+    <path id="lake" d="M253 338 C280 325 305 305 319 277 C332 253 352 243 378 234 C407 225 435 220 451 196 C465 176 467 150 478 133 C487 119 507 118 518 135 C528 154 535 174 552 175 C567 176 581 156 594 154 C612 151 615 177 636 175 C660 172 670 140 684 119 C704 88 737 76 771 88 C808 97 832 123 838 156 C847 198 828 225 800 230 C782 232 764 225 749 240 C728 258 741 287 760 311 C783 339 799 361 803 391 C806 418 795 439 778 452 C764 463 748 458 735 451 C717 440 706 450 705 468 C703 488 680 494 664 482 C648 469 640 475 628 486 C616 499 600 494 586 484 C575 476 566 486 553 494 C538 503 524 483 516 465 C508 448 513 433 511 419 C511 406 502 396 489 386 C477 376 465 374 452 381 C435 389 423 404 426 424 C429 446 440 465 432 480 C422 498 401 514 379 521 C354 526 329 517 307 502 C287 490 268 489 253 478 C233 464 223 446 215 425 C205 406 190 397 182 407 C176 417 189 433 186 444 C182 457 167 449 159 436 C143 412 151 388 173 375 C198 360 228 351 253 338Z"/>
+    <linearGradient id="water" x1="0" y1="0" x2=".25" y2="1">
+      <stop stop-color="#c8e9e8"/><stop offset="1" stop-color="#a9d8de"/>
+    </linearGradient>
+    <linearGradient id="island-green" x1="0" y1="380" x2="0" y2="556" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#cfdfb8"/><stop offset=".62" stop-color="#d4e1c2"/><stop offset="1" stop-color="#f2f5ec"/>
+    </linearGradient>
+    <pattern id="water-lines" width="89" height="65" patternUnits="userSpaceOnUse">
+      <path d="M14 31q9-4 18 0t18 0" fill="none" stroke="#f2ffff" stroke-width="1.2" opacity=".46"/>
+    </pattern>
+    <clipPath id="lake-clip"><use href="#lake"/></clipPath>
+    <g id="tree">
+      <circle cy="3" r="15" fill="#94b59a" opacity=".16"/>
+      <circle r="14" fill="#c1d5b6" stroke="#aec9a6" stroke-width=".7"/>
+      <circle cx="-3" cy="-3" r="9" fill="#d4e3c8"/>
+      <path d="M0 7V-5m0 7-4-4m4 6 4-4" fill="none" stroke="#91af8d" stroke-width=".9" stroke-linecap="round"/>
+    </g>
+    <g id="pin">
+      <circle r="8" fill="#fff" stroke="#477e79" stroke-width="2"/>
+      <circle r="3" fill="#477e79"/>
+    </g>
+    <path id="road" d="M396 610 C390 575 370 538 342 528 C305 524 250 546 204 537 C140 526 118 472 115 425 C109 365 134 321 179 301 C212 286 255 286 283 263 C312 239 310 189 329 167 C348 143 404 133 455 113 C503 95 545 108 589 118 C637 128 657 110 698 75 C755 20 808 38 843 47 C907 64 938 125 939 182 C942 230 902 302 871 349 C850 377 874 416 889 460 C905 510 888 543 854 558 C817 576 778 579 741 565 C694 547 666 542 652 568 C644 584 644 600 643 610"/>
+    <path id="island" d="M387 527 C410 516 432 498 439 480 C446 462 435 445 434 424 C430 408 439 394 456 387 C468 381 478 385 489 394 C501 404 505 412 504 426 C501 444 505 460 513 478 C523 498 540 509 552 502 C563 510 562 532 543 546 C519 564 478 558 450 555 C421 553 393 545 387 527Z"/>
+  </defs>
+  <rect width="1000" height="660" fill="#f2f5ec"/>
+  <g fill="#e5ecd9">
+    <path d="M0 188 61 204 92 268 58 343 0 356Z"/>
+    <path d="M0 462 68 472 108 539 191 570 251 612H0Z"/>
+    <path d="M888 0 1000 0 1000 105 956 93 934 59Z"/>
+    <path d="M935 355 1000 316V610H910L933 549 932 448Z"/>
+    <path d="M340 167C344 155 406 141 446 127L420 174 380 195 337 234Z"/>
+  </g>
+  <g fill="none" stroke-linejoin="round">
+    <path d="M-10 423 114 430M396 610H0m643 0h367M853 49 889-9" stroke="#d8ddcf" stroke-width="15"/>
+    <path d="M-10 423 114 430M396 610H0m643 0h367M853 49 889-9" stroke="#fffdf5" stroke-width="10"/>
+    <use href="#road" stroke="#d5ddce" stroke-width="15"/>
+    <use href="#road" stroke="#fffdf5" stroke-width="10"/>
+    <use href="#lake" stroke="#d7e4cb" stroke-width="22"/>
+    <use href="#lake" stroke="#9fbfa8" stroke-width="3.5"/>
+  </g>
+  <use href="#lake" fill="url(#water)"/>
+  <use href="#lake" fill="url(#water-lines)"/>
+  <g clip-path="url(#lake-clip)" fill="none">
+    <use href="#lake" stroke="#effbf3" stroke-width="14" opacity=".48"/>
+    <path d="M295 350C339 313 330 291 383 266M691 164C728 123 780 121 793 159M696 192C734 153 766 157 777 177M331 450C355 480 387 486 413 483M553 375C588 365 628 369 652 381" stroke="#efffff" stroke-width="3" stroke-linecap="round" opacity=".53"/>
+    <path d="M301 366C352 322 340 307 390 280M310 421C306 401 317 383 328 376M680 152C710 115 755 108 783 128" stroke="#6da9af" stroke-width="1.4" stroke-linecap="round" opacity=".33"/>
+  </g>
+  <g>
+    <use href="#island" fill="url(#island-green)"/>
+    <path d="M452 443C449 456 459 470 454 484C448 500 437 511 427 519C445 517 460 522 477 522C496 524 514 526 527 520C515 509 505 490 498 474C490 459 495 445 486 437C475 429 460 432 452 443Z" fill="#c3d8af" opacity=".45"/>
+    <path d="M455 489C465 476 462 463 458 454M474 515C486 514 499 520 511 520" fill="none" stroke="#b4caa1" stroke-width="1.4" stroke-linecap="round"/>
+    <use href="#tree" x="448" y="446"/>
+    <use href="#tree" x="484" y="443"/>
+    <use href="#tree" x="464" y="467"/>
+    <use href="#tree" x="500" y="490"/>
+  </g>
+  <g aria-label="静心亭亭阁图案">
+    <ellipse cx="468" cy="437" rx="28" ry="5" fill="#8da18c" opacity=".15"/>
+    <rect x="443" y="429" width="48" height="6" rx="2" fill="#d9d7c2" stroke="#b8baa5" stroke-width="1"/>
+    <path d="M448 413v16m38-16v16m-29-15v15m20-15v15" stroke="#9b7958" stroke-width="2.6"/>
+    <path d="M449 423h35m-32 0v6m29-6v6" fill="none" stroke="#b3936c" stroke-width="1.2"/>
+    <path d="M439 408C451 407 461 398 467 390C473 398 483 407 495 408L491 415H443Z" fill="#7e9f90" stroke="#537b6e" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M467 394 451 409m16-15v16m0-16 16 15M443 410h48" fill="none" stroke="#adc2ab" stroke-width="1.1"/>
+    <path d="M467 386v5m-29 16 2 3m56-3-2 3" stroke="#537b6e" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(765 316) rotate(55)" aria-label="动物投喂点沿湖长条木平台">
+    <rect x="-44" y="-7" width="90" height="21" rx="3" fill="#657c6f" opacity=".14"/>
+    <rect x="-43" y="-10" width="86" height="20" rx="2" fill="#d1ad7f" stroke="#967653" stroke-width="1.4"/>
+    <path d="M-36-9V9m8-18V9m8-18V9m8-18V9m8-18V9m8-18V9m8-18V9m8-18V9m8-18V9m8-18V9" stroke="#ae895f" stroke-width="1"/>
+    <path d="M-41-7h82M-41 7h82" stroke="#e7cba2" stroke-width="1.4"/>
+    <g fill="#8f7052"><rect x="-40" y="-12" width="3" height="4" rx=".5"/><rect x="-14" y="-12" width="3" height="4" rx=".5"/><rect x="12" y="-12" width="3" height="4" rx=".5"/><rect x="38" y="-12" width="3" height="4" rx=".5"/></g>
+  </g>
+  <g aria-label="校史馆建筑示意">
+    <rect x="181" y="168" width="112" height="78" rx="5" fill="#e4e6da"/>
+    <rect x="191" y="180" width="94" height="58" rx="3" fill="#a6b5aa" opacity=".18"/>
+    <rect x="188" y="176" width="94" height="58" rx="3" fill="#faf9f0" stroke="#a9b8a8" stroke-width="1.5"/>
+    <rect x="198" y="186" width="74" height="25" rx="2" fill="#e4eadd" stroke="#c1cdbc"/>
+    <path d="M208 186v25m16-25v25m16-25v25m16-25v25M202 221h24m18 0h24" stroke="#b8c6b6" stroke-width="1.2"/>
+    <path d="M228 234v-12h14v12m-20 6h26m-29 5h32" fill="none" stroke="#9fae9a" stroke-width="1.4"/>
+  </g>
+  <g opacity=".88">
+    <use href="#tree" x="166" y="199"/><use href="#tree" x="167" y="226"/>
+    <use href="#tree" x="405" y="161"/><use href="#tree" x="424" y="148"/>
+    <use href="#tree" x="487" y="92"/><use href="#tree" x="511" y="94"/>
+    <use href="#tree" x="567" y="133" transform="translate(85 0)"/>
+    <use href="#tree" x="879" y="198"/><use href="#tree" x="894" y="220"/><use href="#tree" x="875" y="241"/>
+    <use href="#tree" x="804" y="279"/><use href="#tree" x="818" y="299"/>
+    <use href="#tree" x="844" y="398"/><use href="#tree" x="856" y="421"/>
+    <use href="#tree" x="715" y="519"/><use href="#tree" x="737" y="527"/>
+    <use href="#tree" x="572" y="541"/><use href="#tree" x="596" y="547"/>
+    <use href="#tree" x="279" y="559"/><use href="#tree" x="302" y="557"/>
+    <use href="#tree" x="93" y="324"/><use href="#tree" x="80" y="346"/>
+    <use href="#tree" x="964" y="482"/><use href="#tree" x="974" y="508"/>
+  </g>
+  <g font-family="Microsoft YaHei UI, Microsoft YaHei, PingFang SC, sans-serif">
+    <text x="38" y="40" fill="#5e7870" font-size="14" letter-spacing="1">北京化工大学 · 昌平新校区</text>
+    <text x="38" y="75" fill="#224f4d" font-size="28" font-weight="600" letter-spacing="3">柳湖平面图</text>
+    <path d="M39 91h44" stroke="#77a39a" stroke-width="2"/>
+    <text x="38" y="115" fill="#7b8e81" font-size="13">底图已确认 · 参考图重绘</text>
+    <text x="235" y="267" fill="#345c55" font-size="20" font-weight="500" text-anchor="middle">校史馆</text>
+    <text x="537" y="311" fill="#2a7079" font-size="32" font-weight="500" text-anchor="middle" letter-spacing="9">柳湖</text>
+    <text x="533" y="337" fill="#5c959b" font-size="13" letter-spacing="4" text-anchor="middle">LIU LAKE</text>
+    <g fill="none" stroke="#648c80" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M441 407 424 383H373"/>
+      <path d="M511 450 535 472H603" stroke="#8ba079"/>
+      <path d="M784 323 811 315H842"/>
+    </g>
+    <text x="375" y="375" fill="#345c55" font-size="18" font-weight="500">静心亭</text>
+    <text x="544" y="466" fill="#6f8662" font-size="14">植被小岛</text>
+    <text x="847" y="320" fill="#345c55" font-size="18" font-weight="500">动物投喂点</text>
+    <text x="164" y="575" fill="#8b9681" font-size="14">环湖道路</text>
+    <g transform="translate(38 634)" fill="#73816e" font-size="12">
+      <rect x="0" y="-9" width="17" height="10" rx="2" fill="#b6dde1" stroke="#96bfc0"/>
+      <text x="25">水面</text>
+      <rect x="88" y="-9" width="17" height="10" rx="2" fill="#cfdfb8" stroke="#a5bf99"/>
+      <text x="113">绿地 / 小岛</text>
+      <path d="M223-4h19" stroke="#c7cfbd" stroke-width="7"/><path d="M223-4h19" stroke="#fffdf5" stroke-width="4"/>
+      <text x="250">道路</text>
+    </g>
+    <text x="963" y="634" text-anchor="end" fill="#84907d" font-size="12">岸线与地标为参考示意 · 无测绘比例</text>
+  </g>
+</svg>
