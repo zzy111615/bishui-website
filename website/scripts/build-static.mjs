@@ -11,7 +11,7 @@ await mkdir(resolve(output, "boat"), { recursive: true });
 for (const name of ["liuhu-plan.svg", "liuhu-management-base.svg"]) {
   await copyFile(resolve(root, "public/maps", name), resolve(output, "maps", name));
 }
-for (const name of ["bishui-01-perspective.jpg", "bishui-01-exploded.jpg"]) {
+for (const name of ["bishui-01-perspective.jpg", "bishui-01-exploded.jpg", "defense-boat.glb", "defense-boat.jpg"]) {
   await copyFile(resolve(root, "public/boat", name), resolve(output, "boat", name));
 }
 await copyFile(resolve(root, "public/favicon.svg"), resolve(output, "favicon.svg"));

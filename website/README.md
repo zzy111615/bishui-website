@@ -8,13 +8,15 @@
 
 ## 静态演示构建
 
+本地答辩入口是 `public.html`，支持读取 K230 控制台日志和串口帧。`boat.html` 展示可交互的整船装配模型。原来的固定柳湖展示放在 `lake.html`，浏览器工作台入口是 `index.html`。日志和 3D 模型均可通过本地静态服务使用。
+
 已有依赖时，在 `website` 目录执行：
 
 ```powershell
 npm run build:static
 ```
 
-当前环境若 `npm` 不在 PATH，可直接执行 `node scripts/build-static.mjs`。独立配置 `vite.static.config.ts` 输出到 `outputs/html2link-site/`，入口为根目录 `index.html` 与 `public.html`，资源包括构建后的 JS、CSS 和必要 SVG 地图。将该目录中的内容打包为 `outputs/bishui-html2link.zip`，ZIP 根目录应直接包含 `index.html`，不要再套一层目录。发布只使用这个静态产物，不上传源码、`.env`、`.dev.vars`、数据库或 `node_modules`。
+当前环境若 `npm` 不在 PATH，可直接执行 `node scripts/build-static.mjs`。独立配置 `vite.static.config.ts` 输出到 `outputs/html2link-site/`，包含四个静态入口、JS、CSS、SVG 地图及整船 GLB 模型。将该目录中的内容打包为 `outputs/bishui-html2link.zip`，ZIP 根目录应直接包含 `index.html`，不要再套一层目录。发布只使用这个静态产物，不上传源码、`.env`、`.dev.vars`、数据库或 `node_modules`。
 
 静态初始状态包含 197 条模拟观察和 6 个清理任务，保留柳湖三个分区与六种垃圾类别。`bishui-static-demo-v1` 是独立的浏览器存档键；复核、清理、提示预览及导入恢复只改变此演示存档。清除站点存储会移除修改，其他浏览器或设备不会自动同步，可在“演示设置”导出完整备份。固定公众页不读取访客存档，其统计随下一次网站构建与更新而改变。
 
@@ -56,7 +58,7 @@ node scripts/run-framework.mjs dev
 
 | 页面 | 用途与模式 |
 | --- | --- |
-| 静态公众页 `public.html` | 免登录切换水域、查看随构建固定的地图与模拟统计 |
+| 静态柳湖展示 `lake.html` | 免登录切换水域、查看随构建固定的地图与模拟统计 |
 | 静态工作台 `index.html` | 免登录进入下列六页，演示操作仅保存于当前浏览器 |
 | 服务版公众首页 `/` | 读取由管理员发布的地图、统计和选定提示语 |
 | 服务版管理入口 `/admin` | 登录并通过服务端管理员授权后进入六个管理页面 |
@@ -117,7 +119,7 @@ node scripts/run-framework.mjs dev
 1. 打开 `index.html`，无需登录；在“水域总览”选择“北京化工大学 · 柳湖”，保留“近 7 天”。说明底图已确认、面积尚未确认，三个彩色分区与业务观察用于演示；关闭再打开分区覆盖层，比较底图与管理范围。
 2. 选择“投喂平台与小岛周边”，进入“垃圾观察”，找到待复核记录，从六类观察中确认类别；回到总览检查当前分区及分类统计。旧存档里未出现的新类别可以为零，不自动更改历史类别。
 3. 保持全局选择为柳湖，打开“清理任务”，查看关联记录并确认一次模拟清理；检查已清理数增加、待处理数减少，历史观察仍然保留。
-4. 打开“管理建议”说明当前水域与时段的统计依据；进入“公众提示”，编辑校园提示语并点击“更新本地提示预览”。再打开 `public.html`，说明此页展示固定版本，当前浏览器的修改不会影响公众页或其他访客。
+4. 打开“管理建议”说明当前水域与时段的统计依据；进入“公众提示”，编辑校园提示语并点击“更新本地提示预览”。再打开 `lake.html`，说明此页展示固定版本，当前浏览器的修改不会影响公众页或其他访客。
 5. 确认浏览器保存状态后刷新，检查记录与水域选择；导出 TXT 报告及完整备份。切到“邻里湾”展示离线与空时段。需要重演时恢复初始样例，回到 197 条观察与 6 个任务。实际已执行的检查以 [验证记录](VERIFICATION.md) 为准。
 
 ## 检查与构建
@@ -140,7 +142,9 @@ npm run build:static
 | 路径 | 内容 |
 | --- | --- |
 | `static/index.html`、`static/dashboard-entry.tsx` | 免登录静态工作台入口 |
-| `static/public.html`、`static/public-entry.tsx` | 固定公众展示入口 |
+| `static/public.html`、`static/defense-entry.tsx` | 本地答辩识别日志入口 |
+| `static/boat.html`、`static/boat-entry.tsx` | 整船 3D 展示入口 |
+| `static/lake.html`、`static/public-entry.tsx` | 固定柳湖展示入口 |
 | `static/demo-seed.ts` | 197 条静态模拟样例 |
 | `hooks/use-browser-demo-storage.ts` | 独立浏览器演示存档，不连接业务 API |
 | `vite.static.config.ts`、`scripts/build-static.mjs` | 静态构建配置与产物准备 |

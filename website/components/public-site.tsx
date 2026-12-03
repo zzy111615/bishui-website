@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Droplets, Leaf, MapPin, RefreshCw, ShieldCheck, Waves } from "lucide-react";
+import { Box, ChevronDown, Compass, Droplets, Leaf, MapPin, RefreshCw, ShieldCheck, Terminal, Waves } from "lucide-react";
 import { CATEGORIES, CATEGORY_LABELS, WATER_BODIES, type Category, type WaterBody } from "../lib/demo";
 import type { PublicEnvelope, PublicSnapshot } from "../lib/public-snapshot";
 import { WaterMap } from "./water-map";
@@ -95,8 +95,18 @@ export default function PublicSite({ staticSnapshot, demoHref }: PublicSiteProps
   return <div className="public-site">
     <a className="public-skip" href="#public-content">跳到主要内容</a>
     <header className="public-header">
-      <a className="public-brand" href={staticSnapshot ? "./public.html" : "/"} aria-label="智护碧水公众首页"><span className="public-brand-mark"><Waves size={28} strokeWidth={1.6} /></span><span><strong>智护碧水</strong><small>水域环境观察与维护</small></span></a>
-      <div className="public-header-actions"><span className="public-demo"><Leaf size={15} />模拟数据展示</span><a className="public-admin-link" href={demoHref ?? "/admin"}><ShieldCheck size={17} />{demoHref ? "体验演示工作台" : "管理员入口"}</a></div>
+      <a className="public-brand" href={staticSnapshot ? "./public.html" : "/"} aria-label="智护碧水项目总览"><span className="public-brand-mark"><Waves size={28} strokeWidth={1.6} /></span><span><strong>智护碧水</strong><small>水域环境观察与维护</small></span></a>
+      <div className="public-header-actions">
+        {staticSnapshot ? (
+          <>
+            <a className="public-nav-link" href="./public.html"><Compass size={16} />项目总览</a>
+            <a className="public-nav-link" href="./boat.html"><Box size={16} />整船 3D</a>
+          </>
+        ) : (
+          <span className="public-demo"><Leaf size={15} />模拟数据展示</span>
+        )}
+        <a className="public-admin-link" href={demoHref ?? "/admin"}><ShieldCheck size={17} />{demoHref ? "体验演示工作台" : "管理员入口"}</a>
+      </div>
     </header>
 
     <main id="public-content" className="public-main">
@@ -133,6 +143,23 @@ export default function PublicSite({ staticSnapshot, demoHref }: PublicSiteProps
           <section className="public-category" aria-labelledby="public-category-title"><div className="public-section-heading"><h2 id="public-category-title">观察到了什么</h2><p>{selectedZone?.name ?? "全水域"} · 已复核 {summary.reviewed} 条</p></div><ul className="public-category-list">{CATEGORIES.map(category => <li key={category}><span className="public-category-name"><i style={{ background: COLORS[category] }} />{CATEGORY_LABELS[category]}</span><span className="public-category-track" aria-hidden="true"><span style={{ width: `${summary.byCategory[category] / maxCategory * 100}%`, background: COLORS[category] }} /></span><strong>{summary.byCategory[category]}<small>条</small></strong></li>)}</ul><p className="public-chart-note">分类以人工复核结果为准，树叶单独记录。未复核记录不进入分类统计。</p></section>
           <section className="public-trend" aria-labelledby="public-trend-title"><div className="public-section-heading"><h2 id="public-trend-title">七天观察记录</h2><p>{water.name}全水域 · 按观察日期归组</p></div><div className="public-trend-legend"><span><i />观察记录</span><span><i />其中已确认模拟清理</span></div><ol className="public-trend-chart">{publishedWater.trend.map(day => <li key={day.date} aria-label={`${day.date}：观察 ${day.total} 条，其中已确认模拟清理 ${day.collected} 条`}><span className="public-trend-value" aria-hidden="true">{day.total}</span><span className="public-trend-bars" aria-hidden="true"><i style={{ height: `${day.total / maxTrend * 100}%` }} /><i style={{ height: `${day.collected / maxTrend * 100}%` }} /></span><span aria-hidden="true">{day.label}</span></li>)}</ol><p className="public-chart-note">“已清理”指该日观察中已确认清理的记录，并非当天实际清理量。</p></section>
         </div>
+
+        {staticSnapshot && (
+          <section className="public-boat-banner" aria-labelledby="public-boat-banner-title">
+            <div className="public-boat-thumb">
+              <img src="./boat/defense-boat.jpg" alt="碧水 01 号双浮体水面清洁船三维装配预览" />
+            </div>
+            <div className="public-boat-copy">
+              <span className="public-boat-eyebrow">执勤清洁船 · 实船硬件联动</span>
+              <h2 id="public-boat-banner-title">碧水 01 号双浮体水面清洁船</h2>
+              <p>360 mm 双泡沫浮体搭配 WonderMK K230 边缘视觉、3×AJ-SR04M 三向超声波防撞与船底被动滤网，适配校园小微水域人工分区投放作业。</p>
+              <div className="public-boat-actions">
+                <a className="public-boat-primary" href="./boat.html"><Box size={16} />360° 旋转查看整船 3D</a>
+                <a className="public-boat-secondary" href="./public.html#k230-lab"><Terminal size={16} />核验 K230 识别日志</a>
+              </div>
+            </div>
+          </section>
+        )}
 
         <details className="public-method"><summary>了解数据口径与地图来源<ChevronDown size={17} /></summary><p>{staticSnapshot ? "本页面展示随网站打包的固定模拟统计。演示工作台的修改仅保存在当前浏览器，不会改变其他访客看到的内容。" : "本页面展示管理员发布时的模拟统计，时间范围与发布时间分别标注。管理端后续修改须重新发布才会更新本页。"}模拟观察不代表实时监测或水质评估。柳湖采用已确认的参考底图；公园、社区采用示例资料。分区色块表示管理范围，不表示污染程度。</p>{unplaced > 0 && <p>当前水域有 {unplaced} 条未分区观察，已计入全水域统计，不计入分区数字。</p>}</details>
       </>}

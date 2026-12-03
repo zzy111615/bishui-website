@@ -485,7 +485,7 @@ small {
 
 .topbar-right {
   display: flex;
-  gap: 20px;
+  gap: 12px;
   align-items: center;
   flex-shrink: 0;
 }
@@ -1985,6 +1985,96 @@ tbody tr:hover {
 }
 
 /* 碧水 01 号实船档案弹窗 */
+.boat-archive-3d {
+  margin-bottom: 14px;
+}
+
+.boat-preview-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.boat-preview-btn:hover img {
+  transform: scale(1.025);
+}
+
+.boat-preview-btn img {
+  transition: transform 0.25s ease;
+}
+
+.boat-preview-btn .boat-preview-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.boat-foot {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+.boat-foot-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.boat-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.boat-action-link {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #1c6b6d;
+  text-decoration: none;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid #cce0dd;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.boat-action-link:hover {
+  background: #ffffff;
+}
+
+.admin-public-link.is-3d {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #e7f4f1;
+  border-color: #b7dbd4;
+  color: #145b53;
+}
+
+.admin-public-link.is-3d:hover {
+  background: #d8ede8;
+}
+
+@media (max-width: 1220px) {
+  .topbar-right .admin-public-link.is-secondary {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .topbar-right .admin-public-link {
+    display: none;
+  }
+}
+
 .boat-archive-tabs {
   display: inline-flex;
   gap: 4px;

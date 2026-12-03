@@ -342,12 +342,13 @@ export function importUartLog(
   for (const rawLine of options.rawLog.split(/\r?\n/)) {
     const line = rawLine.trim();
     if (!line || line.startsWith("#")) continue;
-    const match = /TRASH,\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)(?:\s*,\s*(bottle|cup))?(?:\s*,\s*(0?\.\d+|1(?:\.0+)?))?/.exec(line);
+    const match = /TRASH,\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)(?:\s*,\s*(bottle|cup))?(?:\s*,\s*(?:score\s*=\s*)?(0?\.\d+|1(?:\.0+)?))?/i.exec(line);
     if (!match) continue;
     const x = Number(match[1]);
     const y = Number(match[2]);
     if (!Number.isFinite(x) || !Number.isFinite(y)) continue;
-    const category = (match[3] as "bottle" | "cup" | undefined) ?? defaultCategory;
+    const rawCat = match[3]?.toLowerCase();
+    const category: "bottle" | "cup" = rawCat === "cup" ? "cup" : rawCat === "bottle" ? "bottle" : defaultCategory;
     const confidence = match[4] ? Number(match[4]) : undefined;
     parsed.push({ x, y, category, confidence });
   }

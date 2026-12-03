@@ -20,6 +20,8 @@ export default defineConfig({
       input: {
         index: `${projectPath}static/index.html`,
         public: `${projectPath}static/public.html`,
+        lake: `${projectPath}static/lake.html`,
+        boat: `${projectPath}static/boat.html`,
       },
     },
   },

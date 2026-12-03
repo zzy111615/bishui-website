@@ -296,7 +296,7 @@ test("importUartLog parses K230 TRASH frames, deduplicates tracking frames and v
     "TRASH,168,121",
     "TRASH,173,124",
     "STM32: TRASH,290,145,cup,0.91",
-    "TRASH,295,148,cup,0.94",
+    "[2026-12-03 14:30:00+08:00] TX,TRASH,295,148,cup,score=0.94",
   ].join("\n");
   const imported = importUartLog(state, { waterId: "campus", zoneId: "campus-bay", rawLog });
   assert.equal(imported.rawCount, 5);
