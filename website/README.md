@@ -1,10 +1,54 @@
-# 智护碧水 · 网站首版
+<div align="center">
 
-本目录是独立的网站工程，按照 [网站搭建路线图](../docs/网站搭建路线图.md) 开始实施。使用 React、TypeScript 与 Vinext，沿用 Sites 模板，为后续服务端接入保留工程基础。
+# 🌊 智护碧水 · Bishui-01 网站工程说明
 
-网站已完成路线图阶段 1—3 的本地原型、阶段 4 的本地 D1 保存与管理流程，以及阶段 6A 的公众页面、管理员权限和发布撤下。上述服务端版本继续保留；现有页面已转换为静态演示，并于 2026-11-28 21:42（北京时间）正式发布到 html2.link，暂不需要云端处理、登录或数据库。
+**Bishui-01 Water Surface Management & 3D Interactive Showcase (`website/`)**
 
-公开入口：[六页演示工作台](https://s-gj0BjR35.html2.link)、[固定公众展示页](https://s-gj0BjR35.html2.link/public.html)。`index.html` 的操作仅保存于访客当前浏览器；`public.html` 提供固定地图与模拟统计。不同访客不共享修改，静态版没有真实管理员权限。平台已确认发布、审核通过且内容版本匹配；本机公网HTTP与浏览器访问验证通过，校园网与移动网络待用户实测。
+[![React](https://img.shields.io/badge/React-19.2-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Three.js](https://img.shields.io/badge/Three.js-0.172-000000?style=flat-square&logo=threedotjs&logoColor=white)](https://threejs.org/)
+[![Tests](https://img.shields.io/badge/Tests-58%20Passed-16a34a?style=flat-square)](#检查与构建)
+
+[开发日志 (READFIRST.md)](READFIRST.md) · [数据口径 (DATA.md)](DATA.md) · [视觉规范 (DESIGN.md)](DESIGN.md) · [验证记录 (VERIFICATION.md)](VERIFICATION.md)
+
+</div>
+
+本目录是 **智护碧水（Bishui-01）** 的独立网站工程，按照 [网站搭建路线图](../docs/网站搭建路线图.md) 实施。使用 React 19、TypeScript、Three.js 与 Vinext（Cloudflare Workers / D1），同时支持**零后端静态展示/答辩包**与**本地 D1 全栈服务版**。
+
+> **English Summary**: This directory contains the web application for BUCT's **Bishui-01** dual-thruster surface-cleaning boat. It builds into both a zero-backend 4-page static showcase (`public.html`, `boat.html`, `lake.html`, `index.html` with a custom Three.js exploded-view & silhouette-outline viewer and K230 `TRASH,x,y` log lab) and a full-stack Vinext + Drizzle D1 server (`/` and `/admin`). See [READFIRST.md](READFIRST.md) for the chronological work log.
+
+网站已完成路线图阶段 1—3 的本地原型、阶段 4 的本地 D1 保存与管理流程、阶段 6A 的公众页面/管理员发布，以及最新四页联动 UI 与 Three.js 3D 交互拆解升级。公开静态入口：[六页演示工作台](https://s-gj0BjR35.html2.link)、[固定公众展示页](https://s-gj0BjR35.html2.link/public.html)（`index.html` 操作仅保存于访客当前浏览器）。
+
+## ⚡ 快速复现方案 / Reproduction Guide
+
+> 环境要求：**Node.js `>= 22.13.0`**（含 `npm`）及支持 WebGL 的现代浏览器。
+
+### 方式一：静态构建与本地预览（推荐，免数据库）
+
+```bash
+cd website
+npm ci
+npm run build:static
+npx serve outputs/html2link-site -l 4175
+```
+
+浏览器打开：
+- 项目总览与 K230 日志实验室：`http://127.0.0.1:4175/public.html`
+- 整船 3D 交互爆炸视图：`http://127.0.0.1:4175/boat.html`
+- 柳湖固定展示页：`http://127.0.0.1:4175/lake.html`
+- 六页管理工作台：`http://127.0.0.1:4175/index.html`
+
+### 方式二：本地全栈服务版（含 Drizzle D1 数据库）
+
+```bash
+cd website
+npm ci
+npm run dev
+```
+
+默认访问 `http://localhost:5173/`（公众页）与 `http://localhost:5173/admin`（管理端）。
+
+---
 
 ## 静态演示构建
 
@@ -131,7 +175,7 @@ npm run build
 npm run build:static
 ```
 
-本轮全量 54 项测试、TypeScript 检查、静态构建和原服务端构建均通过，本地桌面与手机检查已完成。前一轮服务版 47 项测试及 1440px/390px 检查作为历史记录保留。平台已确认静态站点发布与审核通过；公网复核及校园网、移动网络的实际结果以 [验证记录](VERIFICATION.md) 为准。Node.js 22 较早版本如不能直接执行 TypeScript，可使用 `node --experimental-strip-types --test tests/*.test.ts`，或升级到较新的 Node.js 22/24。
+本轮全量 58 项测试（`tests/*.test.ts`）、TypeScript 检查（`npm run typecheck`）、静态构建（`npm run build:static`）和服务端构建均通过，本地桌面与手机端检查已完成。前一轮服务版 47 项测试及 1440px/390px 检查作为历史记录保留。平台已确认静态站点发布与审核通过；公网复核及校园网、移动网络的实际结果以 [验证记录](VERIFICATION.md) 为准。Node.js 22 较早版本如不能直接执行 TypeScript，可使用 `node --experimental-strip-types --test tests/*.test.ts`，或升级到较新的 Node.js 22/24。
 
 `npm run build` 生成构建产物，不会部署网站。构建后可使用 `npm start` 在本地预览 Worker；首次使用该方式前先运行 `npm run db:migrate`，以终端输出地址为准。构建后的 Worker 不提供开发环境的模拟登录，正式登录由 Sites 托管入口提供；日常本地演示请使用 `npm run dev` 或 `start.cmd`。
 
@@ -142,9 +186,13 @@ npm run build:static
 | 路径 | 内容 |
 | --- | --- |
 | `static/index.html`、`static/dashboard-entry.tsx` | 免登录静态工作台入口 |
-| `static/public.html`、`static/defense-entry.tsx` | 本地答辩识别日志入口 |
-| `static/boat.html`、`static/boat-entry.tsx` | 整船 3D 展示入口 |
+| `static/public.html`、`static/defense-entry.tsx` | 项目总览与 K230 识别日志实验室入口 |
+| `static/boat.html`、`static/boat-entry.tsx` | 整船 Three.js 3D 交互拆解展示入口 |
 | `static/lake.html`、`static/public-entry.tsx` | 固定柳湖展示入口 |
+| `static/defense-header.tsx`、`static/defense.css` | 四页联动导航栏与静态展示主题样式 |
+| `components/boat-model-viewer.tsx`、`types/three-shims.d.ts` | Three.js 3D 爆炸分解、橙色轮廓高亮与镜头聚焦引擎 |
+| `lib/k230-log.ts`、`tests/k230-log.test.ts` | K230 `TRASH,x,y` 串口帧解析与单元测试 |
+| `READFIRST.md` | 每次开发与迭代的详细工作日志（Work Log） |
 | `static/demo-seed.ts` | 197 条静态模拟样例 |
 | `hooks/use-browser-demo-storage.ts` | 独立浏览器演示存档，不连接业务 API |
 | `vite.static.config.ts`、`scripts/build-static.mjs` | 静态构建配置与产物准备 |
